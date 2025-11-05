@@ -1,0 +1,37 @@
+{% extends 'products/base.html' %}
+{% load static %}
+
+{% block content %}
+  <h1 style="text-align: center;">Cadastro de Fornecedor</h1>
+  <div class="form-container">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div style="align-items: center; margin-top: 10px;">
+      <button type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <h2>Fornecedores Cadastrados</h2>
+  <table border="1" cellpadding="5" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #f0f0f0;">
+        <th>Fornecedor</th>
+        <th>E-mail</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for supplier in suppliers %}
+        <tr class="{% if not supplier.is_active %}inactive{% endif %}">
+          <td>{{ supplier.name }}</td>
+          <td>{{ supplier.email }}</td>
+          <td>{{ supplier.is_active|yesno:"Ativo,Inativo" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">Nenhum fornecedor cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
